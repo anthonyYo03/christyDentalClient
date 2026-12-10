@@ -1,0 +1,63 @@
+/* Login page layout. Colors, fonts, inputs and buttons come from index.css. */
+
+/* Dark like the wall behind the sign, with a faint blue and gold glow */
+.cd-login-brand {
+  position: relative;
+  padding: 3rem 2rem;
+  background:
+    radial-gradient(circle at 25% 40%, rgba(15, 111, 204, 0.28), transparent 55%),
+    radial-gradient(circle at 80% 60%, rgba(245, 165, 36, 0.16), transparent 50%),
+    var(--cd-night);
+}
+
+/* Fine inset frame around the brand panel */
+.cd-login-brand::before {
+  content: '';
+  position: absolute;
+  inset: 1.25rem;
+  border: 1px solid rgba(63, 212, 240, 0.3);
+  border-radius: var(--cd-radius-lg);
+  pointer-events: none;
+}
+
+.cd-login-logo {
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+}
+
+.cd-login-panel {
+  padding: 3rem 1.5rem;
+}
+
+.cd-login-form {
+  width: 100%;
+  max-width: 400px;
+}
+
+.cd-login-title {
+  margin-bottom: 0.35rem;
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+.cd-login-password-toggle {
+  --bs-btn-padding-x: 1rem;
+  min-width: 5rem;
+}
+
+/* Desktop: full-height split screen */
+@media (min-width: 992px) {
+  .cd-login-brand {
+    min-height: 100vh;
+  }
+
+  .cd-login-logo {
+    max-width: 420px;
+  }
+
+  .cd-login-title {
+    font-size: 3.25rem;
+  }
+}

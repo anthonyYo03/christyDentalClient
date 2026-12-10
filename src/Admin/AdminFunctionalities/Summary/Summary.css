@@ -1,0 +1,112 @@
+/* Summary pages. Colors, fonts, lists and panels come from index.css. */
+
+/* lining-nums: regular digits, so 1 never looks like the letter I
+   tabular-nums: every digit the same width, so amounts line up in columns */
+.summary-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.summary-months-page {
+  max-width: 760px;
+}
+
+/* Month list: month name with its end balance under it */
+.summary-month-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.summary-month-balance {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--cd-muted);
+}
+
+/* Month table */
+.summary-table-panel {
+  padding: 0;
+  overflow-x: auto;
+}
+
+.summary-table {
+  min-width: 720px;
+  --bs-table-bg: transparent;
+}
+
+.summary-table th,
+.summary-table td {
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  border-color: var(--cd-sky-light);
+}
+
+.summary-table thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cd-ink);
+  background-color: var(--cd-sky-light);
+  border-bottom: 2px solid var(--cd-sky);
+}
+
+.summary-table td.text-end,
+.summary-table th.text-end {
+  white-space: nowrap;
+}
+
+/* The date is written once per day, with a stronger line above each new day */
+.summary-date {
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cd-ink);
+  border-right: 1px solid var(--cd-sky-light);
+}
+
+.summary-day-start > * {
+  border-top: 2px solid var(--cd-sky);
+}
+
+.summary-description {
+  color: var(--cd-ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.summary-description:hover {
+  color: var(--cd-blue);
+  text-decoration: underline;
+}
+
+.summary-empty {
+  color: var(--cd-muted);
+}
+
+/* Owners' table under the month */
+.summary-shares-table {
+  min-width: 760px;
+}
+
+.summary-share-label {
+  font-weight: 600;
+  color: var(--cd-ink);
+}
+
+.summary-shares-note {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.summary-total-row th,
+.summary-total-row td {
+  font-family: var(--cd-font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cd-ink);
+  background-color: var(--cd-sky-light);
+  border-top: 2px solid var(--cd-sky);
+  border-bottom: 0;
+}

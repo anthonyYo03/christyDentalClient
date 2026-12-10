@@ -1,0 +1,105 @@
+/* Receipt pages. Colors, fonts, lists, details and buttons come from index.css. */
+
+.receipt-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Lets a long title wrap instead of pushing the Edit button off the page */
+.receipt-title {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* List row: receipt number with the dentist's name under it */
+.receipt-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.receipt-row-dentist {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--cd-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Works on the details page */
+.receipt-lines {
+  margin: 0;
+  list-style: none;
+}
+
+.receipt-lines-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--cd-sky-light);
+}
+
+.receipt-lines-row:first-child {
+  padding-top: 0;
+}
+
+/* Each line opens its income */
+.receipt-lines-link {
+  display: flex;
+  flex: 1;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.receipt-lines-link:hover .receipt-lines-name {
+  color: var(--cd-blue);
+}
+
+.receipt-lines-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.receipt-lines-name {
+  overflow-wrap: anywhere;
+}
+
+.receipt-lines-calc {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--cd-muted);
+}
+
+.receipt-lines-amount {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.receipt-lines-total {
+  padding-bottom: 0;
+  font-family: var(--cd-font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  border-bottom: 0;
+}
+
+/* Regular digits, so #1 never looks like the letter I */
+.receipt-page {
+  font-variant-numeric: lining-nums;
+}
+
+@media (max-width: 575.98px) {
+  /* Keeps the button text on one line on small phones */
+  .receipt-form-actions .btn {
+    --bs-btn-padding-x: 0.9rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,25 @@
+/* Outcome pages. Colors, fonts, lists, details and buttons come from index.css. */
+
+.outcome-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* List: one heading and one card per day, newest day first */
+.outcome-day + .outcome-day {
+  margin-top: 2rem;
+}
+
+.outcome-day-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cd-ink);
+}
+
+/* Lets a long title wrap instead of pushing the Edit button off the page */
+.outcome-title {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

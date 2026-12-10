@@ -1,0 +1,49 @@
+/* Income pages. Colors, fonts, lists, details and buttons come from index.css. */
+
+.income-page {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* List: one heading and one card per day, newest day first */
+.income-day + .income-day {
+  margin-top: 2rem;
+}
+
+.income-day-title {
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cd-ink);
+}
+
+/* List row: patient name with the dentist, work and amount under it */
+.income-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.income-row-details {
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--cd-muted);
+  overflow-wrap: anywhere;
+}
+
+/* The amount at the bottom of the form */
+.income-form-total {
+  font-family: var(--cd-font-display);
+  font-size: 1.5rem;
+}
+
+.income-form-total strong {
+  font-weight: 600;
+}
+
+/* Lets a long title wrap instead of pushing the Edit button off the page */
+.income-title {
+  flex: 1 1 16rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

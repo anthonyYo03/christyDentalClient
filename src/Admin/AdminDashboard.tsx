@@ -1,0 +1,50 @@
+import { Link } from 'react-router-dom'
+import logo from '../assets/christy-dental-logo.webp'
+import {handleLogout} from '../Logout/Logout'
+import { useNavigate } from 'react-router-dom'
+// Replace each '#' with the page's route when it is ready, e.g. '/dentists'
+const managementOptions = [
+  { title: 'Dentists', description: 'View and manage dentists', link: '/dentists' },
+  { title: 'Income', description: 'Manage your income', link: '/incomes' },
+  { title: 'Outcomes', description: 'Manage your outcomes', link: '/outcomes' },
+  { title: 'Receipts', description: 'Create and track receipts', link: '/receipts' },
+  { title: 'Work', description: 'Manage your work', link: '/work' },
+  { title: 'Summary', description: 'See an overview of activity', link: '/summary' },
+  { title: 'Shares', description: 'How Christy and Patrick split the income', link: '/shares' },
+]
+
+export default function AdminDashboard() {
+  const navigate = useNavigate();
+  return (
+    <div className="min-vh-100">
+      <header className="cd-topbar">
+        <div className="container d-flex align-items-center justify-content-between">
+          <img src={logo} alt="Christy Dental" className="cd-topbar-logo" />
+          <button className="logout-btn" onClick={() => handleLogout(navigate)}>Logout</button>
+        </div>
+      </header>
+
+      <main className="container py-5">
+        <div className="mb-5">
+          <h1 className="cd-page-title">Admin Dashboard</h1>
+          <p className="cd-eyebrow mb-0">Select an option to get started</p>
+        </div>
+        <section aria-labelledby="management-title">
+          <h2 id="management-title" className="cd-section-title">Management</h2>
+
+          <div className="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xxl-5 g-4">
+            {managementOptions.map(option => (
+              <div className="col" key={option.title}>
+                <Link to={option.link} className="cd-option-card">
+                  <h3 className="cd-option-card-title">{option.title}</h3>
+                  <p className="cd-option-card-text">{option.description}</p>
+                  <span className="cd-option-card-arrow" aria-hidden="true">&rarr;</span>
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
+    </div>
+  )
+}
